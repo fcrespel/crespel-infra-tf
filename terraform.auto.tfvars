@@ -60,12 +60,27 @@ dns_records = [
 
 # Storage
 storage_bucket_prefix = "crespel-me"
-storage_bucket_names = [ "backups", "blogs", "nextcloud" ]
+storage_bucket_names = [ "backups", "blogs", "nextcloud", "terraform" ]
+storage_bucket_options = {
+  "backups" = {
+    encryption = {
+      algorithm = "AES256"
+    }
+  }
+  "terraform" = {
+    encryption = {
+      algorithm = "AES256"
+    }
+    versioning = {
+      status = "ENABLED"
+    }
+  }
+}
 storage_bucket_rules = {
   "backups" = [
     {
       id: "30d-infrequent-access"
-      status: "enabled"
+      status: "ENABLED"
       transitions: [
         {
           days: 30
@@ -77,13 +92,28 @@ storage_bucket_rules = {
   "nextcloud" = [
     {
       id: "60d-infrequent-access"
-      status: "enabled"
+      status: "ENABLED"
       transitions: [
         {
           days: 60
           storage_class: "STANDARD_IA"
         }
       ]
+    }
+  ]
+  "terraform" = [
+    {
+      id: "expire-plans"
+      status: "ENABLED"
+      filter: {
+        prefix: "plans/"
+      }
+      expiration: {
+        days: 7
+      }
+      noncurrent_version_expiration: {
+        noncurrent_days: 7
+      }
     }
   ]
 }

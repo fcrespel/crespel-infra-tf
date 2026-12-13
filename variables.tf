@@ -81,6 +81,22 @@ variable "storage_bucket_names" {
   type        = list(string)
   description = "Storage bucket names (excluding prefix)"
 }
+variable "storage_bucket_options" {
+  default = {}
+  type = map(object({
+    encryption = optional(object({
+      algorithm = string
+    }), {
+      algorithm = "PLAINTEXT"
+    })
+    versioning = optional(object({
+      status = string
+    }), {
+      status = "DISABLED"
+    })
+  }))
+  description = "Storage bucket options (map of bucket name to options)"
+}
 variable "storage_bucket_rules" {
   default = {}
   type = map(list(object({
@@ -96,6 +112,9 @@ variable "storage_bucket_rules" {
       days          = number
       storage_class = string
     })))
+    noncurrent_version_expiration = optional(object({
+      noncurrent_days = number
+    }))
   })))
   description = "Storage bucket lifecycle rules (map of bucket name to list of rules)"
 }
