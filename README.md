@@ -38,4 +38,12 @@ terraform plan
 terraform apply
 ```
 
-The Terraform state is stored in a [Terraform Cloud](https://app.terraform.io/app/fabinfra/workspaces/crespel-infra-tf) workspace.
+### From GitHub Actions
+
+Pull requests to `master` run a Terraform plan (fork PRs are skipped). Pushes to `master` run plan and apply after approval through the `prod` GitHub environment. Runs are serialized: a newer pending push replaces an older pending push, without cancelling the running workflow.
+
+Prerequisites :
+
+- Configure the `prod` environment with required reviewers.
+- Add repository secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `GOOGLE_CREDENTIALS`.
+- Store `terraform.tfvars` in the state bucket.
