@@ -60,7 +60,7 @@ dns_records = [
 
 # Storage
 storage_bucket_prefix = "crespel-me"
-storage_bucket_names = [ "backups", "blogs", "nextcloud", "terraform" ]
+storage_bucket_names  = ["backups", "blogs", "nextcloud", "terraform"]
 storage_bucket_options = {
   "backups" = {
     encryption = {
@@ -161,9 +161,9 @@ web_collabora_version = "1.1.52"
 
 # Uptime checks
 uptime_check_urls = [
- "https://blogs.crespel.me/",
- "https://cloud.crespel.me/",
- "https://karaplan.crespel.me/actuator/health"
+  "https://blogs.crespel.me/",
+  "https://cloud.crespel.me/",
+  "https://karaplan.crespel.me/actuator/health"
 ]
 uptime_frequency = 300000
 uptime_timeout = 10000

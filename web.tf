@@ -1,4 +1,4 @@
-// Network policy for pods in same namespace
+# Network policy for pods in same namespace
 resource "kubernetes_network_policy_v1" "web_network_policy_same_ns" {
   metadata {
     name      = "allow-same-namespace"
@@ -17,7 +17,7 @@ resource "kubernetes_network_policy_v1" "web_network_policy_same_ns" {
   }
 }
 
-// Network policy for ingress
+# Network policy for ingress
 resource "kubernetes_network_policy_v1" "web_network_policy_ingress_nginx" {
   metadata {
     name      = "allow-ingress-nginx"
@@ -39,7 +39,7 @@ resource "kubernetes_network_policy_v1" "web_network_policy_ingress_nginx" {
   }
 }
 
-// Backups
+# Backups
 resource "helm_release" "web_backups" {
   name      = "backups"
   chart     = "${path.module}/web/charts/backups"
@@ -75,7 +75,7 @@ resource "helm_release" "web_backups" {
   ]
 }
 
-// Default backend
+# Default backend
 resource "helm_release" "web_default_backend" {
   name      = "default-backend"
   chart     = "${path.module}/web/charts/default-backend"
@@ -84,7 +84,7 @@ resource "helm_release" "web_default_backend" {
   values = [file("${path.module}/web/values/default-backend.values.yaml")]
 }
 
-// Apache web server
+# Apache web server
 resource "helm_release" "web_apache" {
   name      = "apache"
   chart     = "${path.module}/web/charts/apache"
@@ -93,7 +93,7 @@ resource "helm_release" "web_apache" {
   values = [file("${path.module}/web/values/apache.values.yaml")]
 }
 
-// Collabora Online
+# Collabora Online
 resource "helm_release" "web_collabora" {
   name       = "collabora"
   repository = "https://collaboraonline.github.io/online/"
@@ -115,7 +115,7 @@ resource "helm_release" "web_collabora" {
   ]
 }
 
-// KaraPlan
+# KaraPlan
 resource "helm_release" "web_karaplan" {
   name      = "karaplan"
   chart     = "${path.module}/web/charts/karaplan"
@@ -151,7 +151,7 @@ resource "helm_release" "web_karaplan" {
   ]
 }
 
-// LDAP directory
+# LDAP directory
 resource "helm_release" "web_ldap" {
   name      = "ldap"
   chart     = "${path.module}/web/charts/ldap"
@@ -167,7 +167,7 @@ resource "helm_release" "web_ldap" {
   ]
 }
 
-// Mail server (outbound only)
+# Mail server (outbound only)
 resource "helm_release" "web_mailserver" {
   name      = "mailserver"
   chart     = "${path.module}/web/charts/mailserver"
@@ -183,7 +183,7 @@ resource "helm_release" "web_mailserver" {
   ]
 }
 
-// Matomo
+# Matomo
 resource "helm_release" "web_matomo" {
   name      = "matomo"
   chart     = "${path.module}/web/charts/matomo"
@@ -207,7 +207,7 @@ resource "helm_release" "web_matomo" {
   ]
 }
 
-// MySQL database
+# MySQL database
 resource "helm_release" "web_mysql" {
   name      = "mysql"
   chart     = "${path.module}/web/charts/mysql"
@@ -230,7 +230,7 @@ resource "helm_release" "web_mysql_slave" {
   values = [file("${path.module}/web/values/mysql-slave.values.yaml")]
 }
 
-// Nextcloud
+# Nextcloud
 resource "helm_release" "web_nextcloud" {
   name      = "nextcloud"
   chart     = "${path.module}/web/charts/nextcloud"
@@ -258,7 +258,7 @@ resource "helm_release" "web_nextcloud" {
   ]
 }
 
-// phpMyAdmin
+# phpMyAdmin
 resource "helm_release" "web_phpmyadmin" {
   name      = "phpmyadmin"
   chart     = "${path.module}/web/charts/phpmyadmin"
@@ -267,7 +267,7 @@ resource "helm_release" "web_phpmyadmin" {
   values = [file("${path.module}/web/values/phpmyadmin.values.yaml")]
 }
 
-// Redis cache server
+# Redis cache server
 resource "helm_release" "web_redis" {
   name      = "redis"
   chart     = "${path.module}/web/charts/redis"
@@ -276,7 +276,7 @@ resource "helm_release" "web_redis" {
   values = [file("${path.module}/web/values/redis.values.yaml")]
 }
 
-// Wordpress
+# Wordpress
 resource "helm_release" "web_wordpress" {
   name      = "wordpress"
   chart     = "${path.module}/web/charts/wordpress"
