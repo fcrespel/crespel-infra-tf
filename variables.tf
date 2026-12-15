@@ -146,6 +146,10 @@ variable "web_backups_mysql_password" {
   description = "MySQL password for backups"
   sensitive   = true
 }
+variable "web_collabora_enabled" {
+  description = "Enable Collabora Online"
+  type        = bool
+}
 variable "web_collabora_username" {
   description = "Collabora Online user name"
 }
@@ -155,6 +159,14 @@ variable "web_collabora_password" {
 }
 variable "web_collabora_version" {
   description = "Collabora Online Helm chart version"
+}
+variable "web_euro_office_enabled" {
+  description = "Enable Euro-Office"
+  type        = bool
+}
+variable "web_euro_office_jwt_secret" {
+  description = "Euro-Office JWT secret"
+  sensitive   = true
 }
 variable "web_karaplan_db_username" {
   description = "KaraPlan database user name"

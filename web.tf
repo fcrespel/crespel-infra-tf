@@ -95,6 +95,7 @@ resource "helm_release" "web_apache" {
 
 # Collabora Online
 resource "helm_release" "web_collabora" {
+  count      = var.web_collabora_enabled ? 1 : 0
   name       = "collabora"
   repository = "https://collaboraonline.github.io/online/"
   chart      = "collabora-online"
@@ -111,6 +112,23 @@ resource "helm_release" "web_collabora" {
     {
       name  = "collabora.password"
       value = var.web_collabora_password
+    }
+  ]
+}
+
+# Euro-Office
+resource "helm_release" "web_euro_office" {
+  count     = var.web_euro_office_enabled ? 1 : 0
+  name      = "euro-office"
+  chart     = "${path.module}/web/charts/euro-office"
+  namespace = var.web_namespace
+
+  values = [file("${path.module}/web/values/euro-office.values.yaml")]
+
+  set_sensitive = [
+    {
+      name  = "env.JWT_SECRET"
+      value = var.web_euro_office_jwt_secret
     }
   ]
 }

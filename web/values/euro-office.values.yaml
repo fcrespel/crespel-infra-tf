@@ -1,0 +1,45 @@
+fullnameOverride: euro-office
+
+image:
+  repository: ghcr.io/euro-office/documentserver
+  tag: v9.3.8
+
+nodeSelector:
+  server-role-web: "true"
+  domain-crespel-me: "true"
+
+ingress:
+  enabled: true
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/default-backend: default-backend
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+  hosts:
+    - host: "office.crespel.me"
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: office-tls
+      hosts:
+        - "office.crespel.me"
+
+env:
+  REDIS_SERVER_HOST: "redis"
+  REDIS_SERVER_DB: "2"
+
+volumes:
+  data:
+    hostPath:
+      path: /home/domains/crespel.me/apps/euro-office/data
+      type: DirectoryOrCreate
+  logs:
+    hostPath:
+      path: /home/domains/crespel.me/apps/euro-office/logs
+      type: DirectoryOrCreate
+  private:
+    hostPath:
+      path: /home/domains/crespel.me/apps/euro-office/private
+      type: DirectoryOrCreate

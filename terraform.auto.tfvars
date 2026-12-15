@@ -52,6 +52,7 @@ dns_records = [
   { name = "karaplan",                ttl = 1800,  type = "CNAME",  target = "srv01" },
   { name = "march2016._domainkey",    ttl = 3600,  type = "DKIM",   target = "k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwvjrMuYA4hkI0TMzk6h4Hec06Unn/qZUxf4YnR5OWkCYrlIJZXuOUIsYZMXTiXCEhPdO6JktOcdVcUyB8UdhGLv7PoMShG+Kb9zsfqOtLJ3dfzJuaBsoV0BEi4yLqXPTNqbzE4YtxynC11MfPrtxwIYmJ5p4S2RMztBTZC5g/1PoQ2UWk/NphEzO6iA4Bbtas1OD+44Moa1OYMbi3YZrmEn1WTfrWodunAYE92Usoj+kpSiBqhYPS/r8iQMOsRZOznDZhxG7VIYGU5xq+Ah0hpWoU/Nvs79LBP0pgC7vyCRXec18Q7Ix3t7WaYOZv5/GfhbcWREM0wVAsEQYjVp9cwIDAQAB;t=s;" },
   { name = "oculus.home",             ttl = 300,   type = "A",      target = "192.168.0.119" },
+  { name = "office",                  ttl = 1800,  type = "CNAME",  target = "srv01" },
   { name = "services",                ttl = 1800,  type = "CNAME",  target = "srv01" },
   { name = "srv01",                   ttl = 1800,  type = "CNAME",  target = "k8s-ingress.fabinfra.net." },
   { name = "vpn",                     ttl = 1800,  type = "CNAME",  target = "vpn.fabinfra.net." },
@@ -126,9 +127,12 @@ web_namespace = "domain-crespel-me"
 #web_backups_s3_secret_access_key = "toComplete"
 #web_backups_mysql_username = "toComplete"
 #web_backups_mysql_password = "toComplete"
+web_collabora_enabled = false
 #web_collabora_username = "toComplete"
 #web_collabora_password = "toComplete"
 web_collabora_version = "1.1.52"
+web_euro_office_enabled = true
+#web_euro_office_jwt_secret = "toComplete"
 #web_karaplan_db_username = "toComplete"
 #web_karaplan_db_password = "toComplete"
 #web_karaplan_google_oauth_clientid = "toComplete"
