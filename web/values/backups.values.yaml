@@ -35,6 +35,7 @@ backups:
     args: |
       s3:crespel-me-backups/home/ gcs:crespel-me-backups/home/ --checksum
       s3:crespel-me-nextcloud gcs:crespel-me-nextcloud --checksum
+      s3:crespel-me-terraform gcs:crespel-me-terraform --checksum
 
 schedules:
   files: "15 4 * * *"
