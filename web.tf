@@ -276,15 +276,6 @@ resource "helm_release" "web_nextcloud" {
   ]
 }
 
-# phpMyAdmin
-resource "helm_release" "web_phpmyadmin" {
-  name      = "phpmyadmin"
-  chart     = "${path.module}/web/charts/phpmyadmin"
-  namespace = var.web_namespace
-
-  values = [file("${path.module}/web/values/phpmyadmin.values.yaml")]
-}
-
 # Redis cache server
 resource "helm_release" "web_redis" {
   name      = "redis"
