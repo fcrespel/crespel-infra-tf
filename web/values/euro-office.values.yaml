@@ -2,7 +2,7 @@ fullnameOverride: euro-office
 
 image:
   repository: ghcr.io/euro-office/documentserver
-  tag: v9.3.8
+  tag: v9.3.10
 
 nodeSelector:
   server-role-web: "true"
