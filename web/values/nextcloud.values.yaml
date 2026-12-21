@@ -2,7 +2,7 @@ fullnameOverride: nextcloud
 
 image:
   repository: docker.io/nextcloud
-  tag: "35.0.3"
+  tag: "35.0.4"
 
 nodeSelector:
   server-role-web: "true"
