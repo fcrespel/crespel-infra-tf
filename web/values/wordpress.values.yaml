@@ -39,6 +39,18 @@ ingress:
         - "blogs.crespel.me"
         - "www.crespel.me"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-crespel-me
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "crespel.me"
+    - "blog.crespel.me"
+    - "blogs.crespel.me"
+    - "www.crespel.me"
+
 env:
   WORDPRESS_DB_HOST: mysql
   WORDPRESS_DB_NAME: crespel-blogs

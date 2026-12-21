@@ -26,6 +26,22 @@ ingress:
       hosts:
         - "cloud.crespel.me"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-crespel-me
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "cloud.crespel.me"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      timeouts:
+        request: 1h
+
 env:
   MAIL_DOMAIN: crespel.me
   MAIL_FROM_ADDRESS: nextcloud

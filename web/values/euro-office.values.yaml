@@ -26,6 +26,15 @@ ingress:
       hosts:
         - "office.crespel.me"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-crespel-me
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "office.crespel.me"
+
 env:
   REDIS_SERVER_HOST: "redis"
   REDIS_SERVER_DB: "2"

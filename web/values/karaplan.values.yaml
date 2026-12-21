@@ -27,6 +27,15 @@ ingress:
       hosts:
         - "karaplan.crespel.me"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-crespel-me
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "karaplan.crespel.me"
+
 env:
   JAVA_TOOL_OPTIONS: "-Xms512m -Xmx1024m -Xverify:none -XX:+TieredCompilation -XX:TieredStopAtLevel=1"
   SPRING_DATASOURCE_URL: "jdbc:mariadb://mysql:3306/karaplan?useSSL=false&serverTimezone=Europe/Paris"

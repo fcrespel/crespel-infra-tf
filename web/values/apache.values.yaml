@@ -38,6 +38,17 @@ ingress:
         - "files.crespel.me"
         - "services.crespel.me"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-crespel-me
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "fabien.crespel.me"
+    - "files.crespel.me"
+    - "services.crespel.me"
+
 env:
   SERVER_ENV: production
   SERVER_NAME: srv01.crespel.me

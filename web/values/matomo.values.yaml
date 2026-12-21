@@ -22,6 +22,20 @@ ingress:
       hosts:
         - "services.crespel.me"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-crespel-me
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "services.crespel.me"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /piwik
+
 cron:
   schedule: "7 * * * *"
 
