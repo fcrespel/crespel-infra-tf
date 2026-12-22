@@ -1,0 +1,14 @@
+{{- $fullName := include "homeserver.fullname" . -}}
+{{- range .Values.service.ports }}
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: {{ $fullName }}-{{ .port }}
+  labels:
+    {{- include "homeserver.labels" $ | nindent 4 }}
+spec:
+  static:
+    host: {{ $.Values.service.externalName }}
+    port: {{ .port }}
+---
+{{- end }}

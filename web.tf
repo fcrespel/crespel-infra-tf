@@ -155,6 +155,15 @@ resource "helm_release" "web_euro_office" {
   ]
 }
 
+# Home server
+resource "helm_release" "web_homeserver" {
+  name      = "homeserver"
+  chart     = "${path.module}/web/charts/homeserver"
+  namespace = var.web_namespace
+
+  values = [file("${path.module}/web/values/homeserver.values.yaml")]
+}
+
 # KaraPlan
 resource "helm_release" "web_karaplan" {
   name      = "karaplan"
