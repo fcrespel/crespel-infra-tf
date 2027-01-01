@@ -12,32 +12,6 @@ nodeSelector:
   server-role-web: "true"
   domain-crespel-me: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-    nginx.ingress.kubernetes.io/proxy-body-size: 300m
-  hosts:
-    - host: "fabien.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "files.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "services.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: apache-tls
-      hosts:
-        - "fabien.crespel.me"
-        - "files.crespel.me"
-        - "services.crespel.me"
-
 httpRoute:
   enabled: true
   parentRefs:

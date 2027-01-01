@@ -8,24 +8,6 @@ nodeSelector:
   server-role-web: "true"
   domain-crespel-me: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-    nginx.ingress.kubernetes.io/proxy-body-size: 2g
-    nginx.ingress.kubernetes.io/proxy-read-timeout: "1800"
-    nginx.ingress.kubernetes.io/proxy-send-timeout: "1800"
-  hosts:
-    - host: "cloud.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: nextcloud-tls
-      hosts:
-        - "cloud.crespel.me"
-
 httpRoute:
   enabled: true
   parentRefs:

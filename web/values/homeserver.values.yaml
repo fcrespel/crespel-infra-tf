@@ -8,28 +8,6 @@ service:
     - name: homeassistant
       port: 8123
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-  hosts:
-    - host: "files.crespel.me"
-      paths:
-        - path: /home
-          pathType: Prefix
-          servicePort: 80
-    - host: "homeassistant.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-          servicePort: 8123
-  tls:
-    - secretName: homeserver-tls
-      hosts:
-        - "files.crespel.me"
-        - "homeassistant.crespel.me"
-
 httpRoute:
   enabled: true
   parentRefs:

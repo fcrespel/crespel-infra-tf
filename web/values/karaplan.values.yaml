@@ -12,21 +12,6 @@ nodeSelector:
   server-role-web: "true"
   domain-crespel-me: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-  hosts:
-    - host: "karaplan.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: karaplan-tls
-      hosts:
-        - "karaplan.crespel.me"
-
 httpRoute:
   enabled: true
   parentRefs:

@@ -8,37 +8,6 @@ nodeSelector:
   server-role-web: "true"
   domain-crespel-me: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-    nginx.ingress.kubernetes.io/proxy-body-size: 100m
-  hosts:
-    - host: "crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "blog.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "blogs.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "www.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: wordpress-tls
-      hosts:
-        - "crespel.me"
-        - "blog.crespel.me"
-        - "blogs.crespel.me"
-        - "www.crespel.me"
-
 httpRoute:
   enabled: true
   parentRefs:

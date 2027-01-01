@@ -8,24 +8,6 @@ nodeSelector:
   server-role-web: "true"
   domain-crespel-me: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-    nginx.ingress.kubernetes.io/proxy-body-size: 100m
-    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
-    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
-  hosts:
-    - host: "office.crespel.me"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: office-tls
-      hosts:
-        - "office.crespel.me"
-
 httpRoute:
   enabled: true
   parentRefs:
